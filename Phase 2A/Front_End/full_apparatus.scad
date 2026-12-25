@@ -6,16 +6,18 @@ use <tire_apparatus.scad>
 use <steering_coupler.scad>
 use <spring_collar.scad>
 
+use <../circle_oval.scad>
+
 $fn = 50;
 
 module full_apparatus(
       show_motor = false,
-      show_turn_arm = true,
+      show_turn_arm = false,
       show_coupler = false,
       show_coupler_bar = false,
       show_left_apparatus = false,
       show_right_apparatus = false,
-      show_crossbar = false,
+      show_crossbar = true,
       show_stabilizer = false
  )
 {
@@ -33,30 +35,32 @@ module full_apparatus(
       if (show_turn_arm) {
         // coupler connector
         difference() {
-        translate([0, turn_assembly_y, -turn_assembly_z + 36])
-        rotate([-90, 0, 0])
-        cylinder(h = 20, d = ball_bearing_inner_diameter);
-        
-        translate([2, turn_assembly_y +8.8, -turn_assembly_z + 36])
-        rotate([0, 90, 0])
-          cylinder(h = 2, d = coupler_screw_d/2);
- 
-        translate([-4, turn_assembly_y +8.8, -turn_assembly_z + 36])
-        rotate([0, 90, 0])
-          cylinder(h = 2, d = coupler_screw_d/2);
+            translate([0, turn_assembly_y, -turn_assembly_z + 36])
+            rotate([-90, 0, 0])
+            cylinder(h = 20, d = ball_bearing_inner_diameter);
+            
+            // pilot hole
+            translate([2, turn_assembly_y +8.8, -turn_assembly_z + 36])
+            rotate([0, 90, 0])
+              cylinder(h = 2, d = coupler_screw_d/2);
+     
+            // pilot hole
+            translate([-4, turn_assembly_y +8.8, -turn_assembly_z + 36])
+            rotate([0, 90, 0])
+              cylinder(h = 2, d = coupler_screw_d/2);
          }
          
         // turn arm
-        translate([-4, turn_assembly_y + 13, turn_assembly_z])
+       translate([-4, turn_assembly_y + 13, turn_assembly_z])
          cube([ball_bearing_inner_diameter, ball_bearing_inner_diameter, 32]);
         
         // rotation arm circle 
         difference() {
-          translate([0, turn_assembly_y + 13, turn_assembly_z-4])
+          translate([0, turn_assembly_y + 13, turn_assembly_z-4.5])
           rotate([-90, 0, 0])
           cylinder(h=8, d=ball_bearing_inner_diameter + 4);
           
-          translate([0, turn_assembly_y + 12, turn_assembly_z-4])
+          translate([0, turn_assembly_y + 12, turn_assembly_z-4.5])
           rotate([-90, 0, 0])
           cylinder(h=10, d=ball_bearing_inner_diameter + 1 );
         }
@@ -71,10 +75,11 @@ module full_apparatus(
 //      
       if (show_coupler_bar) {
         // coupler bar
-        translate([0, 0, 0]){
-          rotate([-90, 0, 0])
+        color("green")
+        translate([0, -11, 0]){
+          rotate([90, 0, 0])
           cylinder(h = 50, d = ball_bearing_inner_diameter - 0.5);
-          rotate([-90, 0, 0])
+          rotate([90, 0, 0])
           cylinder(h = 3, d  = 2 * ball_bearing_inner_diameter);
           }
       }
@@ -141,13 +146,18 @@ module full_apparatus(
          
            // bar connector
             difference() {
-              translate([-7.5, y_offset - 5, -15])
-                cube([15, 10, 30]);
+              translate([-10, y_offset - 5, -15])
+                cube([20, 10, 30]);
 
-              translate([0, y_offset + 10, 0])
-                  rotate([90, 0, 0])
-                            cylinder(h = 20, d = 8);
+//              translate([0, y_offset + 10, 0])
+//                  rotate([90, 0, 0])
+//                            cylinder(h = 20, d = 8);
+              translate([0, y_offset - 6, 0])
+              rotate([-90, 0, 0])
+              circle_oval(bottom_w = 7, bottom_d = 7, top_w = 16, top_d = 12, h=12, wall = 8);
               }
+              
+
               
               if (show_stabilizer) {
               // anti-sway bar
