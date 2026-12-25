@@ -10,9 +10,9 @@ use <../Front_End/tire_apparatus.scad>
 $fn = 50;
     
  module rear_apparatus2(
-      flip_apparatus = false, 
-      include_motor = true, 
-      include_coupler = true, 
+      flip_apparatus = true, 
+      include_motor = false, 
+      include_coupler = false, 
       include_apparatus = true,
       include_leaf = true,
       motor_x_offset = 0,
@@ -29,15 +29,6 @@ $fn = 50;
           include_steering_coupler = include_coupler,
           motor_x_offset = motor_x_offset,
           motor_z_offset = motor_z_offset);
-          
-          // holes that provide a pathway for an allen wrench to screw the motor to the frame.
-//          translate([-10, 8,0])
-//          rotate([0, 90, 0])
-//          cylinder(h = 20, r = 2);
-//          
-//          translate([-10, -8,0])
-//          rotate([0, 90, 0])
-//          cylinder(h = 20, r = 2);
         }
 
        if (include_leaf) {

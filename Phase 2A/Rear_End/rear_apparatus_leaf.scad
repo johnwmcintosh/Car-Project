@@ -51,14 +51,16 @@ module rear_apparatus_leaf(cutout_offset = 15, width_offset = 0, thickness_offse
             
             // side wall
               translate([
-                  larger_x, 6, 2 * ball_bearing_outer_diameter - 8
+                  larger_x, 6, 2 * ball_bearing_outer_diameter - 7
                 ])
+                color("green")
                 cube([12,2,3]);
             
             // side wall
             translate([
-                larger_x, -7, 2 * ball_bearing_outer_diameter - 8
+                larger_x, -7, 2 * ball_bearing_outer_diameter - 7
               ])
+              color("orange")
               cube([12,2,3]);
 
           // outside one

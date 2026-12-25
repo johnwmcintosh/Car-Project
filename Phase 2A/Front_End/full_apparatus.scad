@@ -10,11 +10,13 @@ $fn = 50;
 
 module full_apparatus(
       show_motor = false,
-      show_turn_arm = false,
+      show_turn_arm = true,
+      show_coupler = false,
       show_coupler_bar = false,
-      show_left_apparatus = true,
-      show_right_apparatus = true,
-      show_crossbar = true
+      show_left_apparatus = false,
+      show_right_apparatus = false,
+      show_crossbar = false,
+      show_stabilizer = false
  )
 {
       if (show_motor) {
@@ -30,10 +32,20 @@ module full_apparatus(
       
       if (show_turn_arm) {
         // coupler connector
+        difference() {
         translate([0, turn_assembly_y, -turn_assembly_z + 36])
         rotate([-90, 0, 0])
         cylinder(h = 20, d = ball_bearing_inner_diameter);
         
+        translate([2, turn_assembly_y +8.8, -turn_assembly_z + 36])
+        rotate([0, 90, 0])
+          cylinder(h = 2, d = coupler_screw_d/2);
+ 
+        translate([-4, turn_assembly_y +8.8, -turn_assembly_z + 36])
+        rotate([0, 90, 0])
+          cylinder(h = 2, d = coupler_screw_d/2);
+         }
+         
         // turn arm
         translate([-4, turn_assembly_y + 13, turn_assembly_z])
          cube([ball_bearing_inner_diameter, ball_bearing_inner_diameter, 32]);
@@ -50,9 +62,11 @@ module full_apparatus(
         }
         
         // coupler
-        translate([0, turn_assembly_y , turn_assembly_z + 26])
-        rotate([90, 0, 0])
-        steering_coupler();
+        if (show_coupler) {
+          translate([0, turn_assembly_y  + .5, turn_assembly_z + 26])
+          rotate([90, 0, 0])
+          steering_coupler();
+        }
       }
 //      
       if (show_coupler_bar) {
@@ -85,49 +99,57 @@ module full_apparatus(
         spring_collar();
       }
       
+      l_offset = rail_width / 2;
+      y_offset = -35;
+      
       if (show_crossbar) {
           translate([0, 0, 13.5]) {
               difference() {
                   // top  crossbar aparatus connector
-                  translate([- rail_width / 2 +  2 * ball_bearing_height, -35 - 5, -3])
-                      cube([2 * rail_width / 2 - 4 * ball_bearing_height, 10, 5]);
+                  translate([0, y_offset, 0])
+                      cube([2 * l_offset - 4 * ball_bearing_height, 10, 5], center = true);
                  
                   // top right crossbar hole cutout
-                  translate([-rail_width / 2 + 3 *  ball_bearing_height, -35, 0])
+                  translate([(-l_offset + 3 * ball_bearing_height) , y_offset, 0])
+                    color("green")
                     cylinder  (h = 10, d = M4_diameter, center = true);
                   
                 // top left crossbar hole cutout
-                  translate([rail_width / 2 - 4 * ball_bearing_height + 7, -35, 0])
+                  translate([l_offset - 3 * ball_bearing_height, y_offset, 0])
+                  color("red")
                     cylinder  (h = 10, d = M4_diameter, center = true);                
              }
            }         
 
-         translate([0, 0, -13]) {
+         translate([0, 0, -13.5]) {
              difference() {
                    // lower  crossbar aparatus connector
-                  translate([- rail_width / 2 + 2 * ball_bearing_height, -35 - 5, -3])
-                      cube([2 * rail_width / 2 - 4 * ball_bearing_height, 10, 5]);
+                  translate([0, y_offset, 0])
+                      cube([2 * l_offset - 4 * ball_bearing_height, 10, 5], center=true);
                             
                 // top right crossbar hole cutout
-                translate([-rail_width / 2 + 3 *  ball_bearing_height, -35, 0])
+                translate([-l_offset + 3 *  ball_bearing_height, y_offset, -2])
+                    color("brown")
                     cylinder  (h = 10, d = M4_diameter, center = true);
                   
                 // top left crossbar hole cutout
-                  translate([rail_width / 2 - 4 * ball_bearing_height + 7, -35, 0])
+                  translate([l_offset - 3 * ball_bearing_height, y_offset, -2])
+                    color("orange")
                     cylinder  (h = 10, d = M4_diameter, center = true);       
               }
             }
          
            // bar connector
             difference() {
-              translate([-7.5, -40, -15])
+              translate([-7.5, y_offset - 5, -15])
                 cube([15, 10, 30]);
 
-              translate([0, -25, 0])
+              translate([0, y_offset + 10, 0])
                   rotate([90, 0, 0])
                             cylinder(h = 20, d = 8);
               }
               
+              if (show_stabilizer) {
               // anti-sway bar
               difference() {
               translate([- rail_width / 2 + 2 * ball_bearing_height, -5, -2 * ball_bearing_height - 10]) 
@@ -140,6 +162,7 @@ module full_apparatus(
                   // top left crossbar hole cutout
                   translate([rail_width / 2 - 4 * ball_bearing_height + 7, 0, -2 * ball_bearing_height - 7])
                     cylinder  (h = 10, d = M4_diameter, center = true); 
+              }
               }
        }
 }

@@ -26,29 +26,29 @@ module axle(
 
 
              // notch for coupler screw
-             translate([axle_length + axle_notch_length + 1, 0,4])
+             translate([axle_length + axle_notch_length + 1, 0,3.5])
              color("green")
-             cylinder(coupler_screw_d/2, center = true);
+             cylinder(d = coupler_screw_d/2, center = true);
 
              // notch for coupler screw
-             translate([axle_length + axle_notch_length + 1,0,-4])
+             translate([axle_length + axle_notch_length + 1,0,-3])
              color("blue")
-             cylinder(coupler_screw_d/2, center = true);
+             cylinder(h = 2, d = coupler_screw_d/2, center = true);
           }
 
              
           difference() {
             // tire insert part of axle
             color("green")
-            translate([axle_notch_length - 3.5, 0,  0 ])
-            cube([axle_notch_length + 8, axle_reciever_inner_diameter - 1.48, 3.8], center = true);
+            translate([axle_notch_length - 1, 0,  0 ])
+            cube([axle_notch_length + 4, axle_reciever_inner_diameter - 1.48, 3.8], center = true);
 
             // notches for a clip
-            translate([9.5, -axle_inner_radius, 0])
-            cube([3, 2.5, 10], center = true);
+            translate([10.5, -axle_inner_radius, 0])
+            cube([2.5, 2.5, 10], center = true);
             
-            translate([9.5, axle_inner_radius, 0])
-            cube([3, 2.5, 10], center = true);
+            translate([10.5, axle_inner_radius, 0])
+            cube([2.5, 2.5, 10], center = true);
           }
                   
           // axle cap
